@@ -1,0 +1,196 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-23T07:05:18.837Z",
+    "end": "2026-12-23T07:05:23.630Z",
+    "duration": 4793,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "bb57291b-016a-42fb-a8dd-e6cf96ec52cd",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "24daebbe-7451-47f6-9e28-8a0e9e08229f",
+          "title": "Belajar Bareng - Add User Testing",
+          "fullFile": "D:\\BelajarBareng-Web-UI-Automation\\test\\add-user.js",
+          "file": "\\test\\add-user.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Belajar Bareng - Add User Testing\"",
+              "fullTitle": "Belajar Bareng - Add User Testing \"before each\" hook in \"Belajar Bareng - Add User Testing\"",
+              "timedOut": false,
+              "duration": 550,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n    .forBrowser(\"chrome\")\n    .build();",
+              "err": {},
+              "uuid": "a8a69f69-7d93-427b-9a97-800b340cfd77",
+              "parentUUID": "24daebbe-7451-47f6-9e28-8a0e9e08229f",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should add a new user successfully",
+              "fullTitle": "Belajar Bareng - Add User Testing Should add a new user successfully",
+              "timedOut": false,
+              "duration": 2347,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. Buka halaman Login\n        await driver.get(\"https://belajar-bareng.onrender.com/\");\n        // 2. Login terlebih dahulu\n        let usernameInput = await driver.wait(\n            until.elementLocated(By.id(\"username\")),\n            15000\n        );\n        let passwordInput = await driver.findElement(\n            By.id(\"password\")\n        );\n        let loginButton = await driver.findElement(\n            By.id(\"sign-in-submit\")\n        );\n        await usernameInput.sendKeys(\"belajarbareng\");\n        await passwordInput.sendKeys(\"belajarbareng\");\n        await loginButton.click();\n        // 3. Tunggu halaman List Users tampil\n        await driver.wait(\n            until.elementLocated(By.id(\"list-users-title\")),\n            15000\n        );\n        // 4. Klik tombol Add\n        let addButton = await driver.wait(\n            until.elementLocated(By.id(\"add-user-button\")),\n            10000\n        );\n        await addButton.click();\n        // 5. Tunggu form Add User tampil\n        let addUsername = await driver.wait(\n            until.elementLocated(By.id(\"add-username\")),\n            10000\n        );\n        let addAge = await driver.findElement(\n            By.id(\"add-user-age\")\n        );\n        let submitButton = await driver.findElement(\n            By.id(\"submit-new-user\")\n        );\n        // 6. Siapkan data user baru\n        const letters = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\";\n        const randomLetters = Array.from(\n            { length: 8 },\n            () => letters[Math.floor(Math.random() * letters.length)]\n        ).join(\"\");\n        const newUsername = \"QA\" + randomLetters;\n        const newAge = \"25\";\n        // 7. Isi form Add User\n        await addUsername.sendKeys(newUsername);\n        await addAge.sendKeys(newAge);\n        // 8. Klik Submit\n        await submitButton.click();\n        \n        // 9. Tunggu notifikasi berhasil muncul\n        let successToast = await driver.wait(\n            until.elementLocated(\n                By.css('[data-testid=\"toast-content\"]')\n            ),\n            10000\n        );\n        // Tunggu notifikasi terlihat\n        await driver.wait(\n            until.elementIsVisible(successToast),\n            5000\n        );\n        // 10. Assertion 1: Pastikan notifikasi tampil\n        assert.strictEqual(\n            await successToast.isDisplayed(),\n            true\n        );\n        // 11. Assertion 2: Pastikan pesan berhasil sesuai\n        let toastMessage = await successToast.getText();\n        assert.strictEqual(\n            toastMessage,\n            `User successfully added, Hi ${newUsername}!`\n        );",
+              "err": {},
+              "uuid": "d879c0de-33ac-4f8c-a1e8-4db96465f26e",
+              "parentUUID": "24daebbe-7451-47f6-9e28-8a0e9e08229f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d879c0de-33ac-4f8c-a1e8-4db96465f26e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2347,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 20000
+        },
+        {
+          "uuid": "a2fa81c7-dd6d-4847-b0e9-66c71d2ee45c",
+          "title": "Belajar Bareng - Login Testing",
+          "fullFile": "D:\\BelajarBareng-Web-UI-Automation\\test\\login.js",
+          "file": "\\test\\login.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Belajar Bareng - Login Testing\"",
+              "fullTitle": "Belajar Bareng - Login Testing \"before each\" hook in \"Belajar Bareng - Login Testing\"",
+              "timedOut": false,
+              "duration": 653,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n    .forBrowser(\"chrome\")\n    .build();",
+              "err": {},
+              "uuid": "d060780e-1432-4019-acb7-018ca38e42be",
+              "parentUUID": "a2fa81c7-dd6d-4847-b0e9-66c71d2ee45c",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"Belajar Bareng - Login Testing\"",
+              "fullTitle": "Belajar Bareng - Login Testing \"after each\" hook in \"Belajar Bareng - Login Testing\"",
+              "timedOut": false,
+              "duration": 44,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) {\n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "7daeeb2c-33c1-4c4d-85ee-e3a3a7902e77",
+              "parentUUID": "a2fa81c7-dd6d-4847-b0e9-66c71d2ee45c",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Should login successfully with valid credentials",
+              "fullTitle": "Belajar Bareng - Login Testing Should login successfully with valid credentials",
+              "timedOut": false,
+              "duration": 1195,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. Buka halaman Login\n        await driver.get(\"https://belajar-bareng.onrender.com/\");\n        // 2. Tunggu sampai halaman Login siap\n        let usernameInput = await driver.wait(\n            until.elementLocated(By.id(\"username\")),\n            15000\n        );\n        let passwordInput = await driver.findElement(\n            By.id(\"password\")\n        );\n        let loginButton = await driver.findElement(\n            By.id(\"sign-in-submit\")\n        );\n        // 3. Masukkan username dan password\n        await usernameInput.sendKeys(\"belajarbareng\");\n        await passwordInput.sendKeys(\"belajarbareng\");\n        // 4. Klik tombol Sign In\n        await loginButton.click();\n        // 5. Tunggu sampai halaman List Users muncul\n        let listUsersTitle = await driver.wait(\n            until.elementLocated(By.id(\"list-users-title\")),\n            15000\n        );\n        await driver.wait(\n            until.elementIsVisible(listUsersTitle),\n            10000\n        );\n        // 6. Assertion 1: Periksa apakah judul List Users tampil\n        assert.strictEqual(\n            await listUsersTitle.isDisplayed(),\n            true\n        );\n        // 7. Assertion 2: Periksa teks judul halaman\n        let title = await listUsersTitle.getText();\n        assert.strictEqual(\n            title,\n            \"List Users\"\n        );",
+              "err": {},
+              "uuid": "a434174b-4e50-497a-9369-c4fa1a84e58e",
+              "parentUUID": "a2fa81c7-dd6d-4847-b0e9-66c71d2ee45c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a434174b-4e50-497a-9369-c4fa1a84e58e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1195,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 20000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 20000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
